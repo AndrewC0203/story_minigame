@@ -1,17 +1,18 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-24ddc0f5d75046c5622901739e7c5dd533143b0c8e959d652212380cedb1ea36.svg)](https://classroom.github.com/a/tYRS48oU)
 # NeXTCS Final Project
-### Name 0: YOUR NAME HERE
-### Name 1: OTHER NAME HERE (delete this line if not applicable
-### Name 2: OTHER NAME HERE (delete this line if not applicable)
-### Class period:
+### Name 0: Michelle Zhu
+### Name 1: Andrew Choi
+### Class period: 4
 
 ---
 
 ### Project Description
 Provide a high-level description of your project. Include explanatory links if you think they will be helpful.
 
+
 ### Class Topic Usage
 Explain what topics from this year you will be using in this project, and how they will be used.
+
 
 ### Controls
 How will your program be controlled? List all keyboard commands and mouse interactions.
