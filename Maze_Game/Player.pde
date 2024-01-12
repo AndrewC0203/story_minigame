@@ -28,5 +28,5 @@ class Player {
   void display() {
     fill(0, 0, 255);
     square(x - apothem, y - apothem, size);
-  }
+  }// display
 } // Player
