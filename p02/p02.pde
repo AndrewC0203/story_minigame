@@ -3,13 +3,13 @@ Options buttons;
 
 int scene;
 PFont font;
+int points;
 
 void setup() {
   size(600, 400);
-  setting = new Setting(1);
-  buttons = new Options(1);
+  setting = new Setting(2);
+  buttons = new Options(2);
   String[] fontList = PFont.list();
-  printArray(fontList);
 }
 
 void draw() {
