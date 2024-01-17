@@ -1,8 +1,7 @@
 class Setting {
-  int scene;
   PImage img1, img3, img4, img5, img7, img8, img9;
-  PImage m1, m2, m3, m4;
-  PImage a1, a2, a3, a4;
+  PImage m1, m3, m4;
+  PImage a1, a3, a4;
   
   Setting(int s) {
     scene = s;
@@ -20,10 +19,16 @@ class Setting {
     else if(scene == 3) {
       img3 = loadImage("dance.jpeg");
       image(img3, 0, 0, width, height);
+      m3 = loadImage("m3.png");
+      image(m3, width/2, 100, 300, 300);
     }
     else if(scene == 4) {
       img4 = loadImage("rain.jpeg");
       image(img4, 0, 0, width, height);
+      m4 = loadImage("m4.jpeg");
+      image(m4, width-150, 150, 150, 150);
+      a4 = loadImage("a4.jpeg");
+      image(a4, width/2, 100, 150, 150);
     }
     else if(scene == 5 || scene == 6) {
       img5 = loadImage("lab.jpeg");

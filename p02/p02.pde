@@ -1,28 +1,31 @@
 Setting setting;
 Options buttons;
 
-int scene;
 PFont font;
+
+int scene;
+int num;
 int points;
 
 void setup() {
   size(600, 400);
+  points = 50;
   scene = 1;
+  num = 1;
+  font = createFont("Georgia", 32);
+  textFont(font);
   setting = new Setting(scene);
-  buttons = new Options(scene);
-  String[] fontList = PFont.list();
+  buttons = new Options(num);
 }
 
 void draw() {
-  font = createFont("Georgia", 32);
-  textFont(font);
+  println(points);
   setting.display();
   buttons.display();
-  println(points);
-  buttons.mousePressed();
 }
 
 void mousePressed() {
-  buttons = new Options(scene);
+  buttons.updateScore();
+  num ++;
   scene ++;
 }
