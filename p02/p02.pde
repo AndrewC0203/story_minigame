@@ -7,8 +7,9 @@ int points;
 
 void setup() {
   size(600, 400);
-  setting = new Setting(1);
-  buttons = new Options(1);
+  scene = 1;
+  setting = new Setting(scene);
+  buttons = new Options(scene);
   String[] fontList = PFont.list();
 }
 
@@ -19,4 +20,9 @@ void draw() {
   buttons.display();
   println(points);
   buttons.mousePressed();
+}
+
+void mousePressed() {
+  buttons = new Options(scene);
+  scene ++;
 }

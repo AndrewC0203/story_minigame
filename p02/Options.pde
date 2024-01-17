@@ -41,6 +41,7 @@ class Options {
   }
 
   void mousePressed() {
+    num ++;
     if(num == 1) {
       if(check(middle-200, 30, 400, 30)) {
         points += 0;
@@ -55,5 +56,6 @@ class Options {
   }
 
   void updateScore() {
+    
   }
 }
