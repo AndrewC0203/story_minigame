@@ -27,4 +27,7 @@ class Player {
   int getPlayerLength() {
     return playerLength;
   }
+  int getPlayerHeight() {
+    return playerHeight;
+  }
 }

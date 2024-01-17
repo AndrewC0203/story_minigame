@@ -25,22 +25,19 @@ class Chemical {
   // displays the circle
   void display() {
     fill(255);
-    circle(cx, cy, cSize);
+    square(cx, cy, cSize);
   }// display
 
-  void collide(Player p) {
-    float px = p.getPlayerX();
-    float py = p.getPlayerY();
+  boolean collide(Player p) {
+    // px and py will be the top left corner of the player
     int pl = p.getPlayerLength();
-    float x1 = px - pl / 2 - radius;
-    float y1 = py - radius;
-    float x2 = px + pl / 2 + radius;
-    if (cx >= x1 && cx <= x2 && cy >= y1 && cy <= py) {
-      float angle = 1 / cos(radians(maxPlayerDegree)) / (p.playerLength / 2);
-      float speed = angle * (cx - p.playerX);
-      xSpeed = speed;
-      ySpeed = abs(ySpeed) * -1;
+    int ph = p.getPlayerHeight();
+    float px = p.getPlayerX() - pl / 2;
+    float py = p.getPlayerY() - ph / 2;
+    if (px > cx + cSize && px + pl < cx && py > cy + cSize && py + ph < cy) {
+      return false;
     }
+    return true;
   }// player collide
 
   void wallCollide() {
@@ -51,11 +48,4 @@ class Chemical {
       ySpeed*= -1;
     }
   }// wall collide
-
-  boolean loseLife() {
-    if (cy > height - radius) {
-      return true;
-    }
-    return false;
-  }
 }
