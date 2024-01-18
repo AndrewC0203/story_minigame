@@ -16,10 +16,10 @@ class Chemical {
   // methods
   // calls all of the methods to check for collisions with either walls or player
   void setPosition() {
-    collide(player);
-    wallCollide();
     cx+= xSpeed;
     cy+= ySpeed;
+    collide(player);
+    wallCollide();
   }// setPosition
 
   // displays the circle
@@ -41,10 +41,10 @@ class Chemical {
   }// player collide
 
   void wallCollide() {
-    if (cx <= radius || cx >= width - radius) {
+    if (cx <= 0 || cx >= width) {
       xSpeed*= -1;
     }
-    if (cy <= radius) {
+    if (cy <= 0) {
       ySpeed*= -1;
     }
   }// wall collide
