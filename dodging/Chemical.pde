@@ -18,7 +18,9 @@ class Chemical {
   void setPosition() {
     cx+= xSpeed;
     cy+= ySpeed;
-    collide(player);
+    if(collide(player)) {
+      playing = false;
+    }
     wallCollide();
   }// setPosition
 
@@ -34,18 +36,17 @@ class Chemical {
     int ph = p.getPlayerHeight();
     float px = p.getPlayerX() - pl / 2;
     float py = p.getPlayerY() - ph / 2;
-    if (px > cx + cSize && px + pl < cx && py > cy + cSize && py + ph < cy) {
+    //FIX
+    println(px, py, cx, cy);
+    if (px < cx + cSize && px + pl < cx && py > cy + cSize && py + ph < cy) {
       return false;
     }
     return true;
   }// player collide
 
   void wallCollide() {
-    if (cx <= 0 || cx >= width) {
+    if (cx <= 0 || cx >= width - 20) {
       xSpeed*= -1;
-    }
-    if (cy <= 0) {
-      ySpeed*= -1;
     }
   }// wall collide
 }
