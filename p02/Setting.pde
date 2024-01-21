@@ -57,7 +57,7 @@ class Setting {
       a8 = loadImage("a8.jpeg");
       image(a8, 350, 150, 180, 220);
     }
-    else{
+    else if(scene == 9){
       m9 = loadImage("m9.jpeg");
       image(m9, width/2, 0, width/2, height);
     }

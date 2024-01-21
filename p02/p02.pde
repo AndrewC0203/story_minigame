@@ -9,7 +9,6 @@ int points;
 
 void setup() {
   size(600, 400);
-  background(255);
   points = 50;
   scene = 1;
   num = 1;
@@ -19,12 +18,13 @@ void setup() {
   buttons = new Options(num);
 }
 
-void draw() {
+void draw() { 
   setting.display();
   buttons.display();
 }
 
 void mousePressed() {
+  background(255);
   buttons.updateScore();
   println(points);
   if (buttons.checkScene()) {
