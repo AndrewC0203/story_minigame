@@ -15,8 +15,8 @@ void setup() {
   num = 1;
   font = createFont("Georgia", 32);
   textFont(font);
-  setting = new Setting(scene);
-  buttons = new Options(num);
+  setting = new Setting(3);
+  buttons = new Options(3);
 }
 
 void draw() {

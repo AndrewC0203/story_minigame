@@ -1,8 +1,8 @@
 class Setting {
   PImage img1, img3, img4, img5, img7, img8;
   PImage m1, m3, m4, m5, m7, m9;
-  PImage a1, a3, a4, a5, a7, a8;
-  PImage l8;
+  PImage a1, a4, a5, a7, a8;
+  PImage e3, l8;
   
   Setting(int s) {
     scene = s;
@@ -22,6 +22,8 @@ class Setting {
       image(img3, 0, 0, width, height);
       m3 = loadImage("m3.png");
       image(m3, width/2, 100, 300, 300);
+      e3 = loadImage("e3.png");
+      image(e3, width-200, 0, 175, 175);
     }
     else if(scene == 4) {
       img4 = loadImage("rain.jpeg");
