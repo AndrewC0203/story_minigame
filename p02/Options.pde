@@ -25,9 +25,8 @@ class Options {
       text("Michelle gets a secret love note when she gets back from the bathroom. She should", width/2, 10);
     }
     if (num == 2) {
-      textSize(15);
       x = middle - 200;
-      y = 35;
+      y = 40;
       w = 400;
       h = 30;
       rect(x, y, w, h, 20);
@@ -35,11 +34,11 @@ class Options {
       rect(x, y+70, w, h, 20);
       fill(0);
       textAlign(CENTER, CENTER);
-      text("agree", middle, y+10);
-      text("hesitate to agree", middle, y+45);
-      text("reject", middle, y+80);
-      textSize(13);
-      text("Andrew tells Michelle he did not see who put the note and goes on to invite her to junior prom." + "\n" + "She should", width/2, 15);
+      text("agree", middle, y+15);
+      text("hesitate to agree", middle, y+50);
+      text("reject", middle, y+85);
+      text("Andrew says he didn't see who put the note and goes on to invite her to junior prom.", width/2, 10);
+      text("Michelle should", width/2, 30);
     }
     if (num == 3) {
       x = 0;
@@ -55,7 +54,7 @@ class Options {
       text("go up to Michelle and ask how she is doing", x+40, y+40);
       text("stay where he is", x+40, y+75);
       fill(255); //fix later
-      text("At prom, Andrew sees Michelle with Emily. He should", x+20, y-30);
+      text("At prom, Andrew sees Michelle with Emily. He should", x, y-30);
     }
     if (num == 4) {
       x = 0;
@@ -73,7 +72,7 @@ class Options {
       fill(255);
       text("After prom, Andrew walks out with Michelle, and it is raining outside. He should", x+5, 15);
     }
-    if(num == 5) {
+    if (num == 5) {
       x = middle - 200;
       y = 35;
       w = 400;
@@ -91,7 +90,7 @@ class Options {
     }
     if (num == 6) {
       x = middle - 200;
-      y = 35;
+      y = 40;
       w = 400;
       h = 30;
       rect(x, y, w, h, 20);
@@ -103,9 +102,9 @@ class Options {
       text("stand still", middle, y+50);
       text("hide behind someone", middle, y+85);
       text("During the lab, someone accidentally spilled chemicals while walking towards Michelle.", width/2, 10);
-      text("Michelle should", width/2, 25);
+      text("Michelle should", width/2, 30);
     }
-    if(num == 7) {
+    if (num == 7) {
       x = middle - 200;
       y = 30;
       w = 400;
@@ -120,9 +119,9 @@ class Options {
       text("tell Michelle to hang out with Emily instead", middle, y+85);
       text("After school, Michelle asks Andrew to hang out. Andrew should", width/2, 10);
     }
-    if(num == 8) {
+    if (num == 8) {
       x = middle - 200;
-      y = 35;
+      y = 40;
       w = 400;
       h = 30;
       rect(x, y, w, h, 20);
@@ -134,22 +133,22 @@ class Options {
       text("give Liam the answer", middle, y+50);
       text("tell Liam to ask someone else", middle, y+85);
       text("On a math quiz, Liam asks Andrew to give him answers. Andrew notices Michelle around.", width/2, 10);
-      text("He should", width/2, 25);
+      text("He should", width/2, 30);
     }
-    if(num == 9) {
-      x = 50;
-      y = height/2-50;
-      w = 200;
+    if (num == 9) {
+      x = 25;
+      y = height/2-25;
+      w = 250;
       h = 30;
       rect(x, y, w, h, 20);
       rect(x, y+35, w, h, 20);
       rect(x, y+70, w, h, 20);
       fill(0);
       textAlign(CENTER, TOP);
-      text("walk her home", 150, y+10);
-      text("ger her an uber", 150, y+45);
-      text("tell her to get home safe", 150, y+80);
-      text("After prom, Andrew walks out with Michelle, and it is raining outside. He should", 5, y-45, middle, 100);
+      text("say yes right away", 150, y+10);
+      text("test him by asking a few questions", 150, y+45);
+      text("reject Andrew", 150, y+80);
+      text("Michelle and Andrew have been texting each other for a while, and Andrew finally asks Michelle out. Michelle should", 5, y-55, middle, 100);
     }
   }
 
@@ -168,5 +167,12 @@ class Options {
     } else if (check(x, y+70, w, h)) {
       points -= 2;
     }
+  }
+
+  boolean checkScene() {
+    if (check(x, y, w, h) || check(x, y+35, w, h) || check(x, y+70, w, h)) {
+      return true;
+    }
+    return false;
   }
 }
