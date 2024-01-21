@@ -19,9 +19,9 @@ class Options {
       rect(x, y+70, w, h, 20);
       fill(0);
       textAlign(CENTER, CENTER);
-      text("ignore and throw it into the trash", middle, 40);
-      text("ask Andrew if he saw the person", middle, 75);
-      text("ignore", middle, 110);
+      text("ignore and throw it into the trash", middle, y+15);
+      text("ask Andrew if he saw the person", middle, y+50);
+      text("ignore", middle, y+85);
       text("Michelle gets a secret love note when she gets back from the bathroom. She should", width/2, 10);
     }
     if (num == 2) {
@@ -72,6 +72,84 @@ class Options {
       text("tell her to get home safe", x+20, y+75);
       fill(255);
       text("After prom, Andrew walks out with Michelle, and it is raining outside. He should", x+5, 15);
+    }
+    if(num == 5) {
+      x = middle - 200;
+      y = 35;
+      w = 400;
+      h = 30;
+      rect(x, y, w, h, 20);
+      rect(x, y+35, w, h, 20);
+      rect(x, y+70, w, h, 20);
+      fill(0);
+      textAlign(CENTER, CENTER);
+      text("partner with Andrew", middle, y+15);
+      text("partner with Emily", middle, y+50);
+      text("pretend to be sick and leave class", middle, y+85);
+      text("Next morning, in the chemistry lab, Michelle needs to decide whom to partner with.", width/2, 10);
+      text("Michelle should", width/2, 25);
+    }
+    if (num == 6) {
+      x = middle - 200;
+      y = 35;
+      w = 400;
+      h = 30;
+      rect(x, y, w, h, 20);
+      rect(x, y+35, w, h, 20);
+      rect(x, y+70, w, h, 20);
+      fill(0);
+      textAlign(CENTER, CENTER);
+      text("dodge", middle, y+15);
+      text("stand still", middle, y+50);
+      text("hide behind someone", middle, y+85);
+      text("During the lab, someone accidentally spilled chemicals while walking towards Michelle.", width/2, 10);
+      text("Michelle should", width/2, 25);
+    }
+    if(num == 7) {
+      x = middle - 200;
+      y = 30;
+      w = 400;
+      h = 30;
+      rect(x, y, w, h, 20);
+      rect(x, y+35, w, h, 20);
+      rect(x, y+70, w, h, 20);
+      fill(0);
+      textAlign(CENTER, CENTER);
+      text("stand Liam up to hang out with Michelle", middle, y+15);
+      text("tell Michelle that he already agreed to hang out with Liam", middle, y+50);
+      text("tell Michelle to hang out with Emily instead", middle, y+85);
+      text("After school, Michelle asks Andrew to hang out. Andrew should", width/2, 10);
+    }
+    if(num == 8) {
+      x = middle - 200;
+      y = 35;
+      w = 400;
+      h = 30;
+      rect(x, y, w, h, 20);
+      rect(x, y+35, w, h, 20);
+      rect(x, y+70, w, h, 20);
+      fill(0);
+      textAlign(CENTER, CENTER);
+      text("ignore Liam", middle, y+15);
+      text("give Liam the answer", middle, y+50);
+      text("tell Liam to ask someone else", middle, y+85);
+      text("On a math quiz, Liam asks Andrew to give him answers. Andrew notices Michelle around.", width/2, 10);
+      text("He should", width/2, 25);
+    }
+    if(num == 9) {
+      x = 50;
+      y = height/2-50;
+      w = 200;
+      h = 30;
+      rect(x, y, w, h, 20);
+      rect(x, y+35, w, h, 20);
+      rect(x, y+70, w, h, 20);
+      fill(0);
+      textAlign(CENTER, TOP);
+      text("walk her home", 150, y+10);
+      text("ger her an uber", 150, y+45);
+      text("tell her to get home safe", 150, y+80);
+      text("After prom, Andrew walks out with Michelle, and it is raining outside. He should", 5, y-45, middle, 100);
     }
   }
 

@@ -1,7 +1,8 @@
 class Setting {
-  PImage img1, img3, img4, img5, img7, img8, img9;
-  PImage m1, m3, m4;
-  PImage a1, a3, a4;
+  PImage img1, img3, img4, img5, img7, img8;
+  PImage m1, m3, m4, m5, m7, m9;
+  PImage a1, a3, a4, a5, a7, a8;
+  PImage l8;
   
   Setting(int s) {
     scene = s;
@@ -33,17 +34,30 @@ class Setting {
     else if(scene == 5 || scene == 6) {
       img5 = loadImage("lab.jpeg");
       image(img5, 0, 0, width, height);
+      m5 = loadImage("m1.jpeg");
+      image(m5, 350, 150, 170, 230);
+      a5 = loadImage("a5.jpeg");
+      image(a5, 50, 150, 170, 225);
     }
     else if(scene == 7) {
       img7 = loadImage("school.jpeg");
       image(img7, 0, 0, width, height);
+      m7 = loadImage("m7.jpeg");
+      image(m7, 50, 160, 170, 210);
+      a7 = loadImage("a7.jpeg");
+      image(a7, 350, 150, 170, 225);
     }
     else if(scene == 8) {
       img8 = loadImage("test.jpeg");
       image(img8, 0, 0, width, height);
+      l8 = loadImage("l8.jpeg");
+      image(l8, 50, 160, 170, 210);
+      a8 = loadImage("a8.jpeg");
+      image(a8, 350, 150, 180, 220);
     }
     else{
-      //make our own screenshot
+      m9 = loadImage("m9.jpeg");
+      image(m9, width/2, 0, width/2, height);
     }
   }
 }

@@ -14,18 +14,20 @@ void setup() {
   num = 1;
   font = createFont("Georgia", 32);
   textFont(font);
-  setting = new Setting(scene);
-  buttons = new Options(num);
+  setting = new Setting(9);
+  buttons = new Options(9);
 }
 
 void draw() {
-  println(points);
+
   setting.display();
   buttons.display();
 }
 
 void mousePressed() {
+
   buttons.updateScore();
-  num ++;
-  scene ++;
+  println(points);
+  //num ++;
+  //scene ++;
 }
