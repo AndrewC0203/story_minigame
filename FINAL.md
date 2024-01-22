@@ -10,6 +10,12 @@ Keys:
 	•	d & RIGHT: move to the right
 	•	s & DOWN: move downwards
 
+keyPressed:
+	•	used to control movements in maze game
+
+keyReleased:
+	•	used to control movements in maze game
+
 mousePressed:
 	•	updates score
 	•	check scenes
@@ -24,4 +30,3 @@ mouseReleased:
 
 ### Changes
 	•	We got rid of the resetting and going back to the previous scene features because we thought it would be more interesting that way because the player wouldn’t be able to jump back and forth to try different answer choices. Instead of picking different answer choices to test things out every scene, the player would need to stick to their answers.
-	•	
