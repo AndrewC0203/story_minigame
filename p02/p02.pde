@@ -68,7 +68,7 @@ void draw() {
 void mousePressed() {
   buttons.updateScore();
   println(points);
-  if (buttons.checkScene()) {
+  if (scene != 10 && buttons.checkScene()) {
     num ++;
     scene ++;
   }
