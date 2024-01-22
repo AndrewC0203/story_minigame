@@ -15,7 +15,7 @@ class Player {
   // moves the player to the mouse x position
   void move() {
     fill(255);
-    rect(playerX - playerLength / 2, playerY, playerLength, playerHeight);
+    rect(playerX - playerLength / 2, playerY - playerHeight / 2, playerLength, playerHeight);
     playerX = mouseX;
   }// move
   float getPlayerX() {
