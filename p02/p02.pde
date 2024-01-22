@@ -18,6 +18,13 @@ boolean up, down, left, right;
 Maze maze;
 MazePlayer mplayer;
 
+/*-------chemical game-------*/
+
+int numChem, currChem, chemSize, rate;
+
+Chemical[] chemicals;
+ChemicalPlayer cplayer;
+
 /*-------matching game-------*/
 
 Tile[] pieces;
@@ -29,16 +36,12 @@ int photoSize;
 boolean wrong;
 
 void setup() {
-  String[] a = PFont.list();
-  for(int i = 0; i < a.length; i++) {
-    println(a[i]);
-  }
   size(600, 400);
   points = 50;
-  scene = 1;
-  num = 1;
-  font = createFont("Yrsa Regular", 32);
-  textFont(font);
+  scene = 8;
+  num = 8;
+  //font = createFont("Georgia", 32);
+  //textFont(font);
   setting = new Setting(scene);
   buttons = new Options(num);
   p0 = loadImage("m1.jpeg");
@@ -51,19 +54,55 @@ void setup() {
   }
   maze = new Maze();
   mplayer = new MazePlayer();
+  numChem = 20;
+  rate = 200;
+  chemSize = 20;
+  cplayer = new ChemicalPlayer(50, 50, mouseX, height - 60);
+  chemicals = new Chemical[numChem];
+  for(int i = 0; i < numChem; i++) {
+    chemicals[i] = new Chemical(chemSize, random(width - chemSize), 0, random(-3, 3), 3);
+  }
 }
 
 void draw() {
   setting.display();
-  buttons.display();
+  if(buttons.checkScene()) {
+    buttons.hover();
+  } else {
+    buttons.display();
+  }
   if(scene == 4) {
+    textAlign(LEFT, TOP);
+    fill(255,0,0);
+    text("Find your way through the party!", 0, 0);
     if(mazeComplete()) {
       scene++;
+      num++;
     }
     background(0);
     movePlayer();
     mplayer.display();
     maze.setupMaze();
+  }
+  if(scene == 8) {
+    background(0);
+    textAlign(LEFT, TOP);
+    fill(255, 0, 0);
+    text("Use your mouse to dodge the chemicals!", 0, 0);
+    cplayer.move();
+    for (int i = 0; i < currChem; i++) {
+      if(chemicals[i] != null && !chemicals[i].nullified()) {
+        chemicals[i].setPosition();
+        chemicals[i].display();
+      } else {
+        chemicals[i] = null;
+      }
+    }
+    createChem();
+    if(!moreChemicals()) {
+      scene++;
+      num++;
+    }
   }
   if (scene == 10) {
     background(0);
@@ -242,5 +281,24 @@ boolean mazeComplete() {
     println("EEEE");
     return true;
   }
+  return false;
+}
+
+void createChem() {
+  rate++;
+  if (currChem < numChem && rate > (20 - currChem) * 8) {
+    chemicals[currChem].startMoving();
+    currChem++;
+    rate = 0;
+  }
+}
+
+boolean moreChemicals() {
+  for(int i = 0; i < numChem; i++) {
+    if(chemicals[i] != null) {
+      return true;
+    }
+  }
+  println("empty");
   return false;
 }

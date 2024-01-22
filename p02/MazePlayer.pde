@@ -9,10 +9,8 @@ class MazePlayer {
   MazePlayer() {
     x = 50;
     y = height / 2;
-    size = 50;
+    size = 25;
     apothem = size / 2;
-    fill(0,0,255);
-    square(x - apothem, y - apothem, size);
   }// constructor
   
   void move(int changeX, int changeY) {
@@ -26,7 +24,7 @@ class MazePlayer {
   
   void display() {
     fill(255);
-    circle(x, y, 250);
+    circle(x, y, 100);
     fill(0, 0, 255);
     square(x - apothem, y - apothem, size);
   }// display

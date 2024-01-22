@@ -19,8 +19,10 @@ class Chemical {
   void setPosition() {
     cx+= xSpeed;
     cy+= ySpeed;
-    if(collide(player)) {
-      playing = false;
+    if(collide(cplayer)) {
+      points-= 2;
+      scene = 9;
+      num++;
     }
     wallCollide();
   }// setPosition
@@ -31,7 +33,7 @@ class Chemical {
     square(cx, cy, cSize);
   }// display
 
-  boolean collide(Player p) {
+  boolean collide(ChemicalPlayer p) {
     // px and py will be the top left corner of the player
     int pl = p.getPlayerLength();
     int ph = p.getPlayerHeight();

@@ -3,10 +3,7 @@ class Maze {
   // each "wall" to "path" ratio will be 1:9, and the maze is a square
   int[][] maze;
 
-  // constructor
-  Maze() {
-    setupMaze();
-  }// constructor
+  // no constructor
 
   // methods
   void setupMaze() {
@@ -126,9 +123,9 @@ class Maze {
   }// assignTile
 
   void drawTile(int r, int c, int material) {
-    // assume size is 810 by 810 and maze size is 700 by 700
-    int x = c * 10 + 50;
-    int y = r * 10 + 50;
+    // assume size is 600 by 400 and maze size is 490 by 350
+    int x = c * 7 + 55;
+    int y = r * 5 + 25;
     int size = 10;
     if(material == FINISH) {
       fill(0, 255, 0);
@@ -148,8 +145,8 @@ class Maze {
       for(int c = 0; c < 71; c++) {
         if(maze[r][c] == WALL) {
           // center of each "tile"
-          int tileCX = c * 10 + 55;
-          int tileCY = r * 10 + 55;
+          int tileCX = c * 7 + 60;
+          int tileCY = r * 5 + 30;
             // since canMove will only take a change in either x or y (not both) this or statement works.
             if(abs(newX - tileCX) < maxCenterDist - 1 && abs(newY - tileCY) < maxCenterDist - 1) {
               println("false, x", abs(newX - tileCX), newX, tileCX, abs(newY - tileCY), newY, tileCY, maxCenterDist, r, c);
