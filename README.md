@@ -63,6 +63,7 @@ Our project features an interactive, game embedded relationship story. The story
 
 ### How-To
 Keys:
+
 	•	a & LEFT: move to the left
  
 	•	w & UP: move upwards
@@ -72,23 +73,30 @@ Keys:
 	•	s & DOWN: move downwards
 
 keyPressed:
+
 	•	used to control movements in maze game
 
 keyReleased:
+
 	•	used to control movements in maze game
 
 mousePressed:
 	•	updates score
+ 
 	•	check scenes
+ 
  	•	used to select options
+  
 	•	used to select text boxes in matching game
 
 mouseDragged:
+
 	•	used to drag text boxes in matching game
 
 mouseReleased:
+
 	•	used to check matching text boxes and photos in matching game
 
 
 ### Changes
-	•	We got rid of the resetting and going back to the previous scene features because we thought it would be more interesting that way because the player wouldn’t be able to jump back and forth to try different answer choices. Instead of picking different answer choices to test things out every scene, the player would need to stick to their answers.
+	We got rid of the resetting and going back to the previous scene features because we thought it would be more interesting that way because the player wouldn’t be able to jump back and forth to try different answer choices. Instead of picking different answer choices to test things out every scene, the player would need to stick to their answers.
