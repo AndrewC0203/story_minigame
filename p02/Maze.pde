@@ -149,13 +149,13 @@ class Maze {
           int tileCY = r * 5 + 30;
             // since canMove will only take a change in either x or y (not both) this or statement works.
             if(abs(newX - tileCX) < maxCenterDist - 1 && abs(newY - tileCY) < maxCenterDist - 1) {
-              println("false, x", abs(newX - tileCX), newX, tileCX, abs(newY - tileCY), newY, tileCY, maxCenterDist, r, c);
+              //println("false, x", abs(newX - tileCX), newX, tileCX, abs(newY - tileCY), newY, tileCY, maxCenterDist, r, c);
               return false;
             }
           }
         }
     }
-    println("true");
+    //println("true");
     return true;
   }// canMove
 }// Maze

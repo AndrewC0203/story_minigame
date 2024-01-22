@@ -5,12 +5,15 @@ class MazePlayer {
   int size;
   int apothem;
   
+  PImage m1;
+  
   // constructor
   MazePlayer() {
     x = 50;
     y = height / 2;
     size = 25;
     apothem = size / 2;
+    m1 = loadImage("m1.jpeg");
   }// constructor
   
   void move(int changeX, int changeY) {
@@ -26,7 +29,7 @@ class MazePlayer {
     fill(255);
     circle(x, y, 100);
     fill(0, 0, 255);
-    square(x - apothem, y - apothem, size);
+    image(m1, x-apothem, y-apothem, size, size);
   }// display
   
   int getX() {

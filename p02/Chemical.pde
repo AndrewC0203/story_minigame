@@ -3,6 +3,7 @@ class Chemical {
   int cSize;
   float cx, cy, xSpeed, ySpeed, radius;
   boolean canMove;
+  PImage chem;
 
   // constructor
   Chemical(int s, float x, float y, float xs, float ys) {
@@ -11,7 +12,8 @@ class Chemical {
     cx = x;
     cy = y;
     xSpeed = xs;
-    ySpeed = ys;
+    ySpeed = ys;    
+    chem = loadImage("chem.jpeg");
   }// Chemical
 
   // methods
@@ -23,6 +25,7 @@ class Chemical {
       points-= 2;
       scene = 9;
       num++;
+      changeScene = true;
     }
     wallCollide();
   }// setPosition
@@ -30,7 +33,7 @@ class Chemical {
   // displays the circle
   void display() {
     fill(255);
-    square(cx, cy, cSize);
+    image(chem, cx, cy, cSize, cSize);
   }// display
 
   boolean collide(ChemicalPlayer p) {
@@ -42,7 +45,6 @@ class Chemical {
     if (px > cx + cSize || px + pl < cx || py > cy + cSize || py + ph < cy) {
       return false;
     }
-    println("collided");
     return true;
   }// player collide
 

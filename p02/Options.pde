@@ -17,6 +17,7 @@ class Options {
       rect(x, y, w, h, 20);
       rect(x, y+35, w, h, 20);
       rect(x, y+70, w, h, 20);
+      hover();
       fill(0);
       textAlign(CENTER, CENTER);
       text("ignore and throw it into the trash", middle, y+15);
@@ -32,6 +33,7 @@ class Options {
       rect(x, y, w, h, 20);
       rect(x, y+35, w, h, 20);
       rect(x, y+70, w, h, 20);
+      hover();
       fill(0);
       textAlign(CENTER, CENTER);
       text("agree", middle, y+15);
@@ -48,6 +50,7 @@ class Options {
       rect(x, y, w, h, 20);
       rect(x, y+35, w, h, 20);
       rect(x, y+70, w, h, 20);
+      hover();
       fill(0);
       textAlign(LEFT, TOP);
       text("go up to Michelle and ask her to dance", x+40, y+5);
@@ -64,6 +67,7 @@ class Options {
       rect(x, y, w, h, 20);
       rect(x, y+35, w, h, 20);
       rect(x, y+70, w, h, 20);
+      hover();
       fill(0);
       textAlign(LEFT, TOP);
       text("walk her home", x+20, y+5);
@@ -80,6 +84,7 @@ class Options {
       rect(x, y, w, h, 20);
       rect(x, y+35, w, h, 20);
       rect(x, y+70, w, h, 20);
+      hover();
       fill(0);
       textAlign(CENTER, CENTER);
       text("partner with Andrew", middle, y+15);
@@ -96,6 +101,7 @@ class Options {
       rect(x, y, w, h, 20);
       rect(x, y+35, w, h, 20);
       rect(x, y+70, w, h, 20);
+      hover();
       fill(0);
       textAlign(CENTER, CENTER);
       text("dodge", middle, y+15);
@@ -112,6 +118,7 @@ class Options {
       rect(x, y, w, h, 20);
       rect(x, y+35, w, h, 20);
       rect(x, y+70, w, h, 20);
+      hover();
       fill(0);
       textAlign(CENTER, CENTER);
       text("stand Liam up to hang out with Michelle", middle, y+15);
@@ -127,6 +134,7 @@ class Options {
       rect(x, y, w, h, 20);
       rect(x, y+35, w, h, 20);
       rect(x, y+70, w, h, 20);
+      hover();
       fill(0);
       textAlign(CENTER, CENTER);
       text("ignore Liam", middle, y+15);
@@ -143,6 +151,7 @@ class Options {
       rect(x, y, w, h, 20);
       rect(x, y+35, w, h, 20);
       rect(x, y+70, w, h, 20);
+      hover();
       fill(0);
       textAlign(CENTER, TOP);
       text("say yes right away", 150, y+10);
@@ -174,5 +183,16 @@ class Options {
       return true;
     }
     return false;
+  }
+  
+  void hover() {
+    fill(0,0,255);
+    if (check(x, y, w, h)) {
+      rect(x, y, w, h, 20);   
+    } else if (check(x, y+35, w, h)) {
+      rect(x, y+35, w, h, 20);
+    } else if (check(x, y+70, w, h)) {
+      rect(x, y+70, w, h, 20);
+    }
   }
 }

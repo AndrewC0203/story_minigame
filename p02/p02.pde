@@ -7,6 +7,8 @@ int scene;
 int num;
 int points;
 
+boolean changeScene;
+
 /*-------maze game-------*/
 
 int PATH = 0;
@@ -38,8 +40,8 @@ boolean wrong;
 void setup() {
   size(600, 400);
   points = 50;
-  scene = 8;
-  num = 8;
+  scene = 1;
+  num = 1;
   //font = createFont("Georgia", 32);
   //textFont(font);
   setting = new Setting(scene);
@@ -49,12 +51,13 @@ void setup() {
   p2 = loadImage("m3.png");
   p3 = loadImage("m4.jpeg");
   pieces = new Tile[4];
+  changeScene = true;
   for (int i=0; i<pieces.length; i++) {
     pieces[i] = new Tile(10, i*100+10, 80, i);
   }
   maze = new Maze();
   mplayer = new MazePlayer();
-  numChem = 20;
+  numChem = 30;
   rate = 200;
   chemSize = 20;
   cplayer = new ChemicalPlayer(50, 50, mouseX, height - 60);
@@ -65,12 +68,11 @@ void setup() {
 }
 
 void draw() {
-  setting.display();
-  if(buttons.checkScene()) {
-    buttons.hover();
-  } else {
-    buttons.display();
+  if(changeScene) {
+    setting.display();
+    changeScene = false;
   }
+  buttons.display();
   if(scene == 4) {
     textAlign(LEFT, TOP);
     fill(255,0,0);
@@ -78,6 +80,7 @@ void draw() {
     if(mazeComplete()) {
       scene++;
       num++;
+      changeScene = true;
     }
     background(0);
     movePlayer();
@@ -102,6 +105,7 @@ void draw() {
     if(!moreChemicals()) {
       scene++;
       num++;
+      changeScene = true;
     }
   }
   if (scene == 10) {
@@ -132,14 +136,14 @@ void draw() {
 
 void mousePressed() {
   buttons.updateScore();
-  println(points);
   if (scene != 12 && buttons.checkScene()) {
     num ++;
     scene ++;
+    changeScene = true;
   }
-  if (scene == 9) {
+  /*if (scene == 9) {
     background(255);
-  }
+  }*/
   if (scene == 10) {
     for (int i = 0; i < pieces.length; i++) {
       Tile piece = pieces[i];
@@ -278,7 +282,6 @@ void movePlayer() {
 
 boolean mazeComplete() {
   if(mplayer.getX() > 545) {
-    println("EEEE");
     return true;
   }
   return false;
@@ -286,7 +289,7 @@ boolean mazeComplete() {
 
 void createChem() {
   rate++;
-  if (currChem < numChem && rate > (20 - currChem) * 8) {
+  if (currChem < numChem && rate > (numChem - currChem) * 6) {
     chemicals[currChem].startMoving();
     currChem++;
     rate = 0;
@@ -299,6 +302,5 @@ boolean moreChemicals() {
       return true;
     }
   }
-  println("empty");
   return false;
 }
