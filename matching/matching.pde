@@ -99,7 +99,5 @@ void reset() {
   if (wrong) {
     displayPhotos();
     displayPieces();
-    fill(255);
-    text("wrong", 0, 0);
   }
 }

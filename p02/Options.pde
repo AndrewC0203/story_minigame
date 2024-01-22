@@ -53,7 +53,7 @@ class Options {
       text("go up to Michelle and ask her to dance", x+40, y+5);
       text("go up to Michelle and ask how she is doing", x+40, y+40);
       text("stay where he is", x+40, y+75);
-      fill(255); //fix later
+      fill(255);
       text("At prom, Andrew sees Michelle with Emily. He should", x, y-30);
     }
     if (num == 4) {
