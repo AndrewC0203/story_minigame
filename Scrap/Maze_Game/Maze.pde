@@ -130,11 +130,14 @@ class Maze {
     int x = c * 10 + 50;
     int y = r * 10 + 50;
     int size = 10;
-    fill(-255 * (material - 1));
-    if (material == 2) {
+    if(material == FINISH) {
       fill(0, 255, 0);
+      square(x, y, size);
     }
-    square(x, y, size);
+    if(material == WALL) {
+      fill(0);
+      square(x, y, size);
+    }
     maze[r][c] = material;
   }// drawSquare
 
