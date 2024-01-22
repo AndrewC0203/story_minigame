@@ -24,11 +24,13 @@ void draw() {
 }
 
 void mousePressed() {
-  background(255);
   buttons.updateScore();
   println(points);
   if (buttons.checkScene()) {
     num ++;
     scene ++;
+  }
+  if(scene == 9) {
+    background(255);
   }
 }
