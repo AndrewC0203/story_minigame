@@ -7,6 +7,17 @@ int scene;
 int num;
 int points;
 
+/*-------maze game-------*/
+
+int PATH = 0;
+int WALL = 1;
+int FINISH = 2;
+
+boolean up, down, left, right;
+
+Maze maze;
+MazePlayer mplayer;
+
 /*-------matching game-------*/
 
 Tile[] pieces;
@@ -18,11 +29,15 @@ int photoSize;
 boolean wrong;
 
 void setup() {
+  String[] a = PFont.list();
+  for(int i = 0; i < a.length; i++) {
+    println(a[i]);
+  }
   size(600, 400);
   points = 50;
   scene = 1;
   num = 1;
-  font = createFont("Georgia", 32);
+  font = createFont("Yrsa Regular", 32);
   textFont(font);
   setting = new Setting(scene);
   buttons = new Options(num);
@@ -34,11 +49,22 @@ void setup() {
   for (int i=0; i<pieces.length; i++) {
     pieces[i] = new Tile(10, i*100+10, 80, i);
   }
+  maze = new Maze();
+  mplayer = new MazePlayer();
 }
 
 void draw() {
   setting.display();
   buttons.display();
+  if(scene == 4) {
+    if(mazeComplete()) {
+      scene++;
+    }
+    background(0);
+    movePlayer();
+    mplayer.display();
+    maze.setupMaze();
+  }
   if (scene == 10) {
     background(0);
     displayPhotos();
@@ -68,7 +94,7 @@ void draw() {
 void mousePressed() {
   buttons.updateScore();
   println(points);
-  if (scene != 10 && buttons.checkScene()) {
+  if (scene != 12 && buttons.checkScene()) {
     num ++;
     scene ++;
   }
@@ -107,6 +133,42 @@ void mouseReleased() {
           reset();
         }
       }
+    }
+  }
+}
+
+void keyPressed() {
+  if(scene == 4) {
+    if (keyPressed) {
+      if (key == 'w' || keyCode == UP) {
+        up = true;
+      }
+      if (key == 'a' || keyCode == LEFT) {
+        left = true;
+      }
+      if (key == 's' || keyCode == DOWN) {
+        down = true;
+      }
+      if (key == 'd' || keyCode == RIGHT) {
+        right = true;
+      }
+    }
+  }
+}
+
+void keyReleased() {
+  if(scene == 4) {
+    if (key == 'w' || keyCode == UP) {
+      up = false;
+    }
+    if (key == 'a' || keyCode == LEFT) {
+      left = false;
+    }
+    if (key == 's' || keyCode == DOWN) {
+      down = false;
+    }
+    if (key == 'd' || keyCode == RIGHT) {
+      right = false;
     }
   }
 }
@@ -155,6 +217,29 @@ void reset() {
 
 boolean ifEmpty() {
   if (p0 == null && p1 == null && p2 == null && p3 == null) {
+    return true;
+  }
+  return false;
+}
+
+void movePlayer() {
+  if (up) {
+    mplayer.move(0, -3);
+  }
+  if (left) {
+    mplayer.move(-3, 0);
+  }
+  if (down) {
+    mplayer.move(0, 3);
+  }
+  if (right) {
+    mplayer.move(3, 0);
+  }
+}
+
+boolean mazeComplete() {
+  if(mplayer.getX() > 545) {
+    println("EEEE");
     return true;
   }
   return false;

@@ -56,7 +56,7 @@ class Options {
       fill(255);
       text("At prom, Andrew sees Michelle with Emily. He should", x, y-30);
     }
-    if (num == 4) {
+    if (num == 5) {
       x = 0;
       y = height/2-150;
       w = 200;
@@ -72,7 +72,7 @@ class Options {
       fill(255);
       text("After prom, Andrew walks out with Michelle, and it is raining outside. He should", x+5, 15);
     }
-    if (num == 5) {
+    if (num == 6) {
       x = middle - 200;
       y = 35;
       w = 400;
@@ -88,7 +88,7 @@ class Options {
       text("Next morning, in the chemistry lab, Michelle needs to decide whom to partner with.", width/2, 10);
       text("Michelle should", width/2, 25);
     }
-    if (num == 6) {
+    if (num == 7) {
       x = middle - 200;
       y = 40;
       w = 400;
@@ -104,7 +104,7 @@ class Options {
       text("During the lab, someone accidentally spilled chemicals while walking towards Michelle.", width/2, 10);
       text("Michelle should", width/2, 30);
     }
-    if (num == 7) {
+    if (num == 9) {
       x = middle - 200;
       y = 30;
       w = 400;
@@ -119,7 +119,7 @@ class Options {
       text("tell Michelle to hang out with Emily instead", middle, y+85);
       text("After school, Michelle asks Andrew to hang out. Andrew should", width/2, 10);
     }
-    if (num == 8) {
+    if (num == 10) {
       x = middle - 200;
       y = 40;
       w = 400;
@@ -135,7 +135,7 @@ class Options {
       text("On a math quiz, Liam asks Andrew to give him answers. Andrew notices Michelle around.", width/2, 10);
       text("He should", width/2, 30);
     }
-    if (num == 9) {
+    if (num == 11) {
       x = 25;
       y = height/2-25;
       w = 250;
