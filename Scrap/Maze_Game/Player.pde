@@ -21,12 +21,17 @@ class Player {
     if(maze.canMove(newX, newY, apothem)) {
       x = newX;
       y = newY;
-      println(x, y);
     }
   }// move
   
   void display() {
+    fill(255);
+    circle(x, y, 250);
     fill(0, 0, 255);
     square(x - apothem, y - apothem, size);
   }// display
+  
+  int getX() {
+    return x + apothem;
+  }
 } // Player
