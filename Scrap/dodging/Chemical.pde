@@ -2,6 +2,7 @@ class Chemical {
   // instance variables
   int cSize;
   float cx, cy, xSpeed, ySpeed, radius;
+  boolean canMove;
 
   // constructor
   Chemical(int s, float x, float y, float xs, float ys) {
@@ -36,11 +37,10 @@ class Chemical {
     int ph = p.getPlayerHeight();
     float px = p.getPlayerX() - pl / 2;
     float py = p.getPlayerY() - ph / 2;
-    //FIX
-    println(px, py, cx, cy);
-    if (px < cx + cSize && px + pl < cx && py > cy + cSize && py + ph < cy) {
+    if (px > cx + cSize || px + pl < cx || py > cy + cSize || py + ph < cy) {
       return false;
     }
+    println("collided");
     return true;
   }// player collide
 
@@ -49,4 +49,15 @@ class Chemical {
       xSpeed*= -1;
     }
   }// wall collide
+  
+  boolean nullified() {
+    if(cy > height) {
+      return true;
+    }
+    return false;
+  }
+  
+  void startMoving() {
+    canMove = true;
+  }
 }
