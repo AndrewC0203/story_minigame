@@ -37,7 +37,7 @@ class Options {
       text("agree", middle, y+15);
       text("hesitate to agree", middle, y+50);
       text("reject", middle, y+85);
-      text("Andrew says he didn't see who put the note and goes on to invite her to junior prom.", width/2, 10);
+      text("Andrew says he didn't see who put the note and goes on to invite Michelle to junior prom.", width/2, 10);
       text("Michelle should", width/2, 30);
     }
     if (num == 3) {
