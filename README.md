@@ -64,8 +64,11 @@ Our project features an interactive, game embedded relationship story. The story
 ### How-To
 Keys:
 	•	a & LEFT: move to the left
+ 
 	•	w & UP: move upwards
+ 
 	•	d & RIGHT: move to the right
+ 
 	•	s & DOWN: move downwards
 
 keyPressed:
@@ -77,6 +80,7 @@ keyReleased:
 mousePressed:
 	•	updates score
 	•	check scenes
+ 	•	used to select options
 	•	used to select text boxes in matching game
 
 mouseDragged:
