@@ -24,8 +24,8 @@ void setup() {
   num = 1;
   font = createFont("Georgia", 32);
   textFont(font);
-  setting = new Setting(10);
-  buttons = new Options(10);
+  setting = new Setting(scene);
+  buttons = new Options(num);
   p0 = loadImage("m1.jpeg");
   p1 = loadImage("m7.jpeg");
   p2 = loadImage("m3.png");
@@ -47,6 +47,20 @@ void draw() {
       if (pieces[i] != null) {
         piece.display();
       }
+    }
+  }
+  if (ifEmpty()) {
+    background(255);
+    textAlign(CENTER, CENTER);
+    fill(0);
+    if(points > 46) {
+      text("Andrew and Michelle start dating!", width/2, height/2);
+    }
+    else if(points > 39) {
+      text("Michelle & Emily start dating and Andrew & Liam start dating", width/2, height/2);
+    }
+    else {
+      text("Andrew and Michelle's friendship broke", width/2, height/2);
     }
   }
 }
@@ -140,7 +154,7 @@ void reset() {
 }
 
 boolean ifEmpty() {
-  if(p0 == null && p1 == null && p2 == null && p3 == null) {
+  if (p0 == null && p1 == null && p2 == null && p3 == null) {
     return true;
   }
   return false;
