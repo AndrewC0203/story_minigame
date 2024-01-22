@@ -150,9 +150,6 @@ class Options {
       text("reject Andrew", 150, y+80);
       text("Michelle and Andrew have been texting each other for a while, and Andrew finally asks Michelle out. Michelle should", 5, y-55, middle, 100);
     }
-    if (num == 10) {
-      background(0);
-    }
   }
 
   boolean check(int x, int y, int w, int h) {
